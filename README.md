@@ -1,7 +1,5 @@
-<h1 align="center">Bibo</h1>
-
 <p align="center">
-  <em>Kieszonkowy rozmówca głosowy po polsku — przytrzymaj przycisk, powiedz, puść.</em>
+  <img src="docs/images/bibo-banner.png" alt="Bibo — kieszonkowy rozmówca głosowy po polsku na M5Stack StickS3. Przytrzymaj, powiedz, puść." width="100%">
 </p>
 
 <p align="center">
