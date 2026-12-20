@@ -1,0 +1,21 @@
+# User-level systemd service: runs the relay at boot as your own user, no sudo needed.
+#   mkdir -p ~/.config/systemd/user && cp deploy/bibo-relay.service ~/.config/systemd/user/
+#   loginctl enable-linger "$USER"        # start at boot, without logging in
+#   systemctl --user daemon-reload && systemctl --user enable --now bibo-relay
+#   journalctl --user -u bibo-relay -f     # live transcript + tool calls
+# Assumes relay/ is synced to ~/bibo-relay (as on the VPS) and uv is at ~/.local/bin/uv.
+[Unit]
+Description=Bibo relay (M5StickS3 <-> Gemini Live)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/bibo-relay
+ExecStart=%h/.local/bin/uv run --frozen bibo-relay
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# "Dzis"/"jutro" i przypomnienia licza sie w czasie lokalnym; serwery chodza zwykle w UTC.
+Environment=TZ=Europe/Warsaw
+
+[Install]
+WantedBy=default.target

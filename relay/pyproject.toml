@@ -1,0 +1,47 @@
+[project]
+name = "bibo-relay"
+version = "0.19.4"
+description = "Przekaznik Bibo: Stick <-> Gemini, Hermes i telewizor"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "google-genai>=2.0",
+    "websockets>=14",
+    "httpx>=0.27",
+    "astral>=3.2",
+    "python-dotenv>=1.0",
+    "av>=18.1.1,<19", # bundled libopus for the Stick's Opus audio; 18.1.0 wycofane (blad pamieci przy dekodowaniu)
+    "numpy>=1.26",
+    "mcp==2.0.0", # Bibo MCP server for Hermes (same pin as Hermes itself)
+    "uvicorn>=0.30",
+    "zeroconf>=0.147",
+    "cryptography>=43",  # pairing: X25519 + HKDF (bibo_relay/pairing.py)
+    "pyytlounge>=3.6.0",
+]
+
+[project.optional-dependencies]
+# Talk to the relay from your Mac's mic/speakers before the Stick is flashed.
+sim = ["sounddevice>=0.5"]
+
+[project.scripts]
+bibo-relay = "bibo_relay.server:main"
+bibo-sim = "bibo_relay.sim_device:main"
+bibo-power = "bibo_relay.power:main"
+bibo-devices = "bibo_relay.pairing:devices_main"
+bibo-approve = "bibo_relay.pairing:approve_main"
+bibo-revoke = "bibo_relay.pairing:revoke_main"
+bibo-pair = "bibo_relay.pairing:pair_main"
+bibo-psk = "bibo_relay.tls:main"
+bibo-tv = "bibo_relay.lgtv:main"
+bibo-yt = "bibo_relay.youtube:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+markers = ["network: hits real public APIs"]
+addopts = "-m 'not network'"

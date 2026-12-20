@@ -1,0 +1,25 @@
+.DS_Store
+
+# Lokalne środowisko developerskie
+.venv/
+.venv-pio/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Firmware
+firmware/.pio/
+firmware/src/secrets.h
+
+# Przekaźnik: sekrety i dane (sparowane Sticki, notatki, zadania)
+relay/.env
+relay/data/
+relay/.venv/
+
+# Sekrety i dane lokalne
+.env
+*.local
+secrets/
+
+# Moduły dodatkowe: klucze, adresy i zrzuty z rozpoznania zostają lokalnie.
+modules/**/local/

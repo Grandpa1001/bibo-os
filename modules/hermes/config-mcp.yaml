@@ -1,0 +1,16 @@
+# Fragment config.yaml Hermesa (w katalogu danych jego kontenera): serwer MCP
+# przekaźnika Bibo. Hermes widzi tylko dwa narzędzia — powiedz właścicielowi (bibo_notify) i odśwież
+# wyciąg pamięci (bibo_profile_brief). Danych Bibo Hermesowi nie wystawiamy.
+#
+# Token: BIBO_MCP_TOKEN w .env Hermesa i ten sam w .env przekaźnika. Wartość nigdy nie trafia do gita.
+# Adres: tam, gdzie słucha przekaźnik (BIBO_MCP_HOST, BIBO_MCP_PORT w .env przekaźnika), np. adres
+# mostka dockera widziany z kontenera Hermesa.
+mcp_servers:
+  bibo:
+    url: http://<BIBO_MCP_HOST>:8766/mcp
+    headers:
+      Authorization: "Bearer ${BIBO_MCP_TOKEN}"
+    tools:
+      include: [bibo_notify, bibo_profile_brief]
+    prompts: false
+    resources: false
